@@ -1,0 +1,68 @@
+!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous"></script>
+</head>
+
+<body>
+     <main class="container my-5">
+    <h1 class="text-center fw-bolder mb-4">Multiplication Table Generator</h1>
+    
+    <div class="row mb-4">
+      <div class="col-md-6">
+        <label class="form-label">Start Number</label>
+        <input type="number" id="start" placeholder="Enter number" class="form-control">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">End Number</label>
+        <input type="number" id="end" placeholder="Enter number" class="form-control">
+      </div>
+    </div>
+    
+    <button class="btn btn-success w-100" onclick="generateTable()">Generate</button>
+    
+    <div id="output" class="row mt-4"></div>
+  </main>
+
+</body>
+
+</html>
+<script>
+    function generateTable() {
+        let start = +(document.getElementById("start").value);
+        let end = (document.getElementById("end").value);
+        let output = "";
+
+        if (start < end) {
+            for (let num = start; num <= end; num++) {
+                output += `<h5>Multiplication Table for ${num}</h5>`;
+                for (let i = 1; i <= 12; i++) {
+                    output += `${num} * ${i} = ${num * i}<br>`;
+                }
+                output += " ";
+            }
+
+        } else {
+            for (let num = start; num >= end; num--) {
+                output += `<h5>Multiplication Table for ${num}</h5>`;
+                for (let i = 1; i <= 12; i++) {
+                    output += `${num} * ${i} = ${num * i}<br>`;
+                }
+                output += " ";
+            }
+        }
+
+        document.getElementById("output").innerHTML = output;
+    }
+
+
+
+</script>
